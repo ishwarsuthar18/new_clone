@@ -1,19 +1,32 @@
-const dotenv=require('dotenv');
-dotenv.config();//ye sbse phle use rte hai to sbse phle start hota hai 
-
-
-
-const express=require('express');
+//const dotenv=require('dotenv');
+//dotenv.config();//ye sbse phle use rte hai to sbse phle start hota hai 
+import cors from 'cors';
+import userrouter from './routes/user.routes.js';
+import express from 'express';
+import connecttodb from './db/db.js';
+//const express=require('express');
 const app=express();
-const connecttodb=require('./db.js/db');
-const cors=require('cors');
+//special thing to load env file in e56 
+//const cors=require('cors');
+// app.use(cors({
+//     origin: process.env.CORS_ORIGIN,
+//     credentials: true
+// }));
+
+
+//const connecttodb=require('./db/db');
+
 app.use(cors());
+app.use(express.json());
+app.use(express.urlencoded({extended:true}));
 
 
 app.get('/',(req,res)=>{
     res.send('hello world');
 })
 
+app.use('/users',userrouter);
+
 connecttodb();
 
-module.exports=app;
+export {app}

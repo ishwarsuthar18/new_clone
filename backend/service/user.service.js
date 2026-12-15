@@ -14,4 +14,4 @@ const createUser = async (firstname, lastname, email, password) => {
     return user;
 };
 
-export { registerUser };
+export { createUser };

@@ -1,10 +1,10 @@
-const http=require('http');
-const app=require('./app');
+import 'dotenv/config';
+import http from 'http';
+import {app} from './app.js';
 
-const port=process.env.port||3000;
-const server=http.createServer(app);
+const port = process.env.PORT || 3000;
+const server = http.createServer(app);
 
-server.listen(port,()=>{
-    console.log('server is running on port '+port);
+server.listen(port, () => {
+    console.log('server is running on port ' + port);
 });
-//why giving error?i solved syntax still??

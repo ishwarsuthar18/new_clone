@@ -7,31 +7,31 @@ const userSchema = new mongoose.Schema(
   {
     fullname:{
         firstname:{
-            type:string,
+            type:String,
             required:true,
             minlength:[2,"firstname should be at least 2 char"]
         },
         lastname:{
-            type:string,
+            type:String,
             required:true,
             minlength:[2,"lastname should be at least 2 char"]
         }
     },
       email:{
         required:true,
-        type:string,
+        type:String,
         unique:true,
         minlength:[5,"email should be at least 5 char"]
       },
       password:{
-type:string,
+type:String,
 required:true,
 minlength:[6,"password should be at least 6 char"],
 select:false, //user ke sath nhi jayega
 
       },
       socketId:{
-        type:string,
+        type:String,
       }
       
 }

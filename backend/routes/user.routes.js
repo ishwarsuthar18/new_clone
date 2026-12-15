@@ -11,5 +11,5 @@ router.post("/register",[
     body("password").isLength({ min: 6 }).withMessage("password should be at least of 6 characters")
 ],  registerUser);    
 
-module.exports =router;
+export default router;
 
