@@ -38,17 +38,18 @@ select:false, //user ke sath nhi jayega
 
 );
 
-userSchema.method.generateAuthToken = function(){
+userSchema.methods.generateAuthToken = function(){
+  // console.log("process.env.JWT_SECRET_KEY",process.env.JWT_SECRET_KEY);
   const token = jwt.sign({_id:this._id},process.env.JWT_SECRET_KEY,{expiresIn:"1d"});
   return token;
 }
-userSchema.method.comparePassword = async function(password){
+userSchema.methods.comparePassword = async function(password){
  // const isMatch = 
   return await bcrypt.compare(password,this.password);
   
 }
 //password ko hash krne wala function
-userSchema.static.hashPassword = async function(password){
+userSchema.statics.hashPassword = async function(password){
   const salt = await bcrypt.genSalt(10);
   return await bcrypt.hash(password,salt);
 }
