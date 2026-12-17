@@ -28,4 +28,31 @@ const registerUser = asyncHandler(async (req, res) => {
 
 })
 
-export { registerUser }
+
+
+const loginUser= asyncHandler(async(req,res,next)=>{
+    //  const (!errors.isempty())
+    const errors=validationResult(req);
+    if(!errors.isEmpty()){
+       throw new Apierror(400, "validation failed", errors.array());
+    }
+
+    const {email,password}=req.body;
+    const user =await userModel.findOne({email}).select("+password");
+    if(!user){
+        throw new Apierror(401, "no user with this email found");
+    }
+    const isMatch = await user.comparePassword(password);
+    if(!isMatch){
+        throw new Apierror(401, "please enter correct password");
+    }
+    //sari chiz shi hogi to token generate
+    const token = user.generateAuthToken();
+
+    return res.status(200).json(
+        new Apiresponse(200, { token, user }, "login successful")
+    );
+
+})
+
+export { registerUser, loginUser }
