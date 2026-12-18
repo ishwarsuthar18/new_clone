@@ -1,5 +1,6 @@
 //const dotenv=require('dotenv');
 //dotenv.config();//ye sbse phle use rte hai to sbse phle start hota hai 
+import cookieParser from 'cookie-parser'; // ✅ correct
 import cors from 'cors';
 import userrouter from './routes/user.routes.js';
 import express from 'express';
@@ -19,6 +20,8 @@ const app=express();
 app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({extended:true}));
+app.use(cookieParser());
+
 
 
 app.get('/',(req,res)=>{

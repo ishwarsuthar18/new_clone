@@ -1,0 +1,29 @@
+import userModel from "../models/user.models.js";
+import bycrypt from "bcrypt";
+import jwt from "jsonwebtoken";
+import { Apierror } from "../utilis/Apierror.js";
+import { asyncHandler } from "../utilis/asynchandler.js";
+
+const authmiddleware = asyncHandler(async (req, res, next) => {
+    const token = req.cookies.token || req.headers.authorization?.split(" ")[1];
+    if (!token) {
+        return next(new Apierror(401, "You are not logged in"));
+    }
+
+    try {
+        const decoded = jwt.verify(token, process.env.JWT_SECRET_KEY);
+        const user = await userModel.findById(decoded._id);
+        req.user = user;
+        return next();
+    } catch (error) {
+        throw new Apierror(401, "Invalid token");
+    }
+
+
+
+
+})
+
+export {authmiddleware};
+
+

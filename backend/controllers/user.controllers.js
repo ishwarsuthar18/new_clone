@@ -48,6 +48,11 @@ const loginUser= asyncHandler(async(req,res,next)=>{
     }
     //sari chiz shi hogi to token generate
     const token = user.generateAuthToken();
+    res.cookie("token", token, /*{
+        httpOnly: true,
+        secure: process.env.NODE_ENV === "production",
+        maxAge: 24 * 60 * 60 * 1000 // 1 day
+    }*/);
 
     return res.status(200).json(
         new Apiresponse(200, { token, user }, "login successful")
@@ -55,4 +60,11 @@ const loginUser= asyncHandler(async(req,res,next)=>{
 
 })
 
-export { registerUser, loginUser }
+
+const getUserprofile=asyncHandler(async(req,res,next)=>{
+  return res.status(200).json(
+    new Apiresponse(200, { user: req.user }, "user profile fetched successfully")
+  );
+})
+
+export { registerUser, loginUser, getUserprofile }
