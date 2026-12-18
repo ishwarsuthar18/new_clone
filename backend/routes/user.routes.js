@@ -4,6 +4,7 @@ import {registerUser} from "../controllers/user.controllers.js";
 import {loginUser} from "../controllers/user.controllers.js";
 import {getUserprofile} from "../controllers/user.controllers.js";
 import {authmiddleware} from "../middleware/auth.middleware.js";
+import {logoutUser} from "../controllers/user.controllers.js";
 
 const router =Router();
 
@@ -21,6 +22,7 @@ router.post("/login",[
 ],  loginUser);
 
 router.get("/userprofile",authmiddleware,getUserprofile);
+router.get("/logout",authmiddleware,logoutUser);
 
 export default router;
 
