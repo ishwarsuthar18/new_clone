@@ -5,8 +5,17 @@ import bcrypt from "bcrypt";
 const captainSchema = new mongoose.Schema(
     {
         fullname: {
-            type: String,
-            required: true
+            // type: String,
+            // required: true
+            firstname: {
+                type: String,
+                required: true,
+                minlength: [3, 'Firstname must be at least 3 characters long']
+            },
+            lastname: {
+                type: String,
+                minlength: [3, 'Lastname must be at least 3 characters long']
+            }
         },
         email: {
             required: true,
@@ -20,7 +29,7 @@ const captainSchema = new mongoose.Schema(
         },
         socketId: {
             // required:false,
-            type: string
+            type: String
         },
         status: {
             required: true,
@@ -54,10 +63,10 @@ const captainSchema = new mongoose.Schema(
         },
         location: {
             lat: {
-                type: number
+                type: Number
             },
             log: {
-                type: number
+                type: Number
             }
         }
 
@@ -65,18 +74,18 @@ const captainSchema = new mongoose.Schema(
     }
 );
 
-captainSchema.methods.generateAuthToken=async function(){
-     const token = jwt.sign({_id:this._id},process.env.JWT_SECRET_KEY,{expiresIn:"24h"});
-       return token;
+captainSchema.methods.generateAuthToken = async function () {
+    const token = jwt.sign({ _id: this._id }, process.env.JWT_SECRET_KEY, { expiresIn: "24h" });
+    return token;
 }
 
-captainSchema.methods.comparePassword=async function(password){
-     return await bcrypt.compare(password,this.password);
+captainSchema.methods.comparePassword = async function (password) {
+    return await bcrypt.compare(password, this.password);
 }
 
-captainSchema.statics.hashPassword=async function(password){
-    return await bcrypt.hash(password,10);
+captainSchema.statics.hashPassword = async function (password) {
+    return await bcrypt.hash(password, 10);
 }
 
-const captainModel=mongoose.model("captain",captainSchema);
+const captainModel = mongoose.model("captain", captainSchema);
 export default captainModel;

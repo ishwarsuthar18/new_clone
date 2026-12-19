@@ -30,7 +30,7 @@ app.get('/',(req,res)=>{
 })
 
 app.use('/users',userrouter);
-app.use('/captains',captainrouter)
+app.use('/captain',captainrouter)
 
 connecttodb();
 

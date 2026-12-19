@@ -1,6 +1,6 @@
 import captainModel from '../models/captain.models.js';
 
-const createCaptain= async (firstname,lastname, email, password,color,plate,capacity,vehicleType) => {
+const createCaptain= async ({firstname,lastname, email, password,color,plate,capacity,vehicleType}) => {
     if(!firstname ||!lastname ||!email ||!password||!color||!plate||!capacity||!vehicleType){
         throw new Error("all fields are required");
     }
