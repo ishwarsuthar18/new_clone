@@ -3,6 +3,7 @@
 import cookieParser from 'cookie-parser'; // ✅ correct
 import cors from 'cors';
 import userrouter from './routes/user.routes.js';
+import captainrouter from './routes/captain.routes.js'
 import express from 'express';
 import connecttodb from './db/db.js';
 //const express=require('express');
@@ -29,6 +30,7 @@ app.get('/',(req,res)=>{
 })
 
 app.use('/users',userrouter);
+app.use('/captains',captainrouter)
 
 connecttodb();
 
