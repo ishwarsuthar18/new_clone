@@ -40,8 +40,7 @@ const loginCaptain = asyncHandler(async (req, res, next) => {
 
 })
 const captainProfile = asyncHandler(async (req, res, next) => {
-
+    
 })
-
 
 export {registerCaptain,loginCaptain,captainProfile}
