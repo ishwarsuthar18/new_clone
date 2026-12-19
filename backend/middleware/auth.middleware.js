@@ -5,7 +5,7 @@ import { Apierror } from "../utilis/Apierror.js";
 import { asyncHandler } from "../utilis/asynchandler.js";
 import BlacklistTokenModel from "../models/blacklistToken.models.js";
 
-const authmiddleware = asyncHandler(async (req, res, next) => {
+const authuser = asyncHandler(async (req, res, next) => {
     const token = req.cookies.token || req.headers.authorization?.split(" ")[1];
     if (!token) {
         return next(new Apierror(401, "You are not logged in"));
@@ -25,7 +25,27 @@ const authmiddleware = asyncHandler(async (req, res, next) => {
     }
 
 })
+const authcaptain = asyncHandler(async (req, res, next) => {
+    const token = req.cookies.token || req.headers.authorization?.split(" ")[1];
+    if (!token) {
+        return next(new Apierror(401, "You are not logged in"));
+    }
+    const isBlacklisted = await BlacklistTokenModel.findOne({token: token });
+    if (isBlacklisted) {
+        return next(new Apierror(401, "unauthorised action ,please try again "));
+    }
 
-export {authmiddleware};
+    try {
+        const decoded = jwt.verify(token, process.env.JWT_SECRET_KEY);
+        const captain = await captainModel.findById(decoded._id);
+        req.captain = captain;
+        return next();
+    } catch (error) {
+        throw new Apierror(401, "Invalid token");
+    }
+
+})
+
+export {authuser,authcaptain};
 
 
