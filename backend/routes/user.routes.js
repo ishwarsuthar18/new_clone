@@ -3,7 +3,7 @@ import {body} from "express-validator";
 import {registerUser} from "../controllers/user.controllers.js";
 import {loginUser} from "../controllers/user.controllers.js";
 import {getUserprofile} from "../controllers/user.controllers.js";
-import {authmiddleware} from "../middleware/auth.middleware.js";
+import {authuser} from "../middleware/auth.middleware.js";
 import {logoutUser} from "../controllers/user.controllers.js";
 
 const router =Router();
@@ -21,8 +21,8 @@ router.post("/login",[
     body("password").isLength({ min: 6 }).withMessage("password should be at least of 6 characters")
 ],  loginUser);
 
-router.get("/userprofile",authmiddleware,getUserprofile);
-router.get("/logout",authmiddleware,logoutUser);
+router.get("/userprofile",authuser,getUserprofile);
+router.get("/logout",authuser,logoutUser);
 
 export default router;
 

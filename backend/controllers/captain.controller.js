@@ -48,25 +48,24 @@ const loginCaptain = asyncHandler(async (req, res, next) => {
     }
     const ismatch = await captain.comparePassword(password);
     if (!ismatch) {
-        throw new Apirerror(401, 'invalid e-mail or password');
+        throw new Apierror(401, 'invalid e-mail or password');
     }
     const token = captain.generateAuthToken();
     //const token = user.generateAuthToken();
-    res.cookie("token", token, /*{
-            httpOnly: true,
-            secure: process.env.NODE_ENV === "production",
-            maxAge: 24 * 60 * 60 * 1000 // 1 day
-        }*/);
+   // res.cookie("hello ishwar");
+  res.cookie("captaintoken", token);
+console.log("1. Token type:", typeof token);
+console.log("2. Set-Cookie header:", res.getHeader("Set-Cookie"));
 
-    return res.status(200).json(
-        new Apiresponse(200, { token, captain }, "login successful")
-    );
+return res.status(200).json(
+    new Apiresponse(200, { token, captain }, "login successful")
+);
 
 })
 
 
 const captainProfile = asyncHandler(async (req, res, next) => {
-    
+    console.log("hello ishwar ")
 
 })
 
