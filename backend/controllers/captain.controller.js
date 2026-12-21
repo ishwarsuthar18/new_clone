@@ -4,6 +4,7 @@ import { asyncHandler } from "../utilis/asynchandler.js";
 import { Apiresponse } from "../utilis/Apiresponse.js";
 import { Apierror } from "../utilis/Apierror.js";
 import { validationResult } from "express-validator";
+import BlacklistTokenModel from "../models/blacklistToken.models.js";
 
 const registerCaptain = asyncHandler(async (req, res, next) => {
     const errors = validationResult(req);
@@ -71,4 +72,18 @@ const captainProfile = asyncHandler(async (req, res, next) => {
 
 })
 
-export { registerCaptain, loginCaptain, captainProfile }
+const logoutCaptain = asyncHandler(async (req, res, next) => {
+    const token = req.cookies.captaintoken || req.headers.authorization?.split(" ")[1];
+
+    // Add the token to the blacklist
+    await BlacklistTokenModel.create({ token });
+
+    // Clear the cookie from client
+    res.clearCookie("captaintoken");
+
+    return res.status(200).json(
+        new Apiresponse(200, null, "captain logged out successfully")
+    );
+});
+
+export { registerCaptain, loginCaptain, captainProfile ,logoutCaptain }

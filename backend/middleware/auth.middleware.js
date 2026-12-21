@@ -29,7 +29,8 @@ const authuser = asyncHandler(async (req, res, next) => {
 
 })
 const authcaptain = asyncHandler(async (req, res, next) => {
-    const token = req.cookies.token || req.headers.authorization?.split(" ")[1];
+    const token = req.cookies.captaintoken || req.headers.authorization?.split(" ")[1];
+    console.log(token)
     if (!token) {
         return next(new Apierror(401, "You are not logged in"));
     }

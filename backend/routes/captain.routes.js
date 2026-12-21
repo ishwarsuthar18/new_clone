@@ -1,11 +1,13 @@
 import {
     registerCaptain,
     loginCaptain,
-    captainProfile
+    captainProfile,
+    logoutCaptain
 } from "../controllers/captain.controller.js"
 import { Router } from 'express';
 import { body } from "express-validator";
 import { authcaptain } from "../middleware/auth.middleware.js";
+import BlacklistTokenModel from "../models/blacklistToken.models.js";
 
 const router = Router();
 
@@ -32,6 +34,8 @@ router.post('/login',[
 
 //get user profile actually captain
 router.get('/profile',authcaptain,captainProfile);
+
+router.post('/logout',authcaptain,logoutCaptain)
 
 
 export default router;
