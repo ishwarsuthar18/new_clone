@@ -54,8 +54,8 @@ const loginCaptain = asyncHandler(async (req, res, next) => {
     //const token = user.generateAuthToken();
    // res.cookie("hello ishwar");
   res.cookie("captaintoken", token);
-console.log("1. Token type:", typeof token);
-console.log("2. Set-Cookie header:", res.getHeader("Set-Cookie"));
+//console.log("1. Token type:", typeof token);
+//console.log("2. Set-Cookie header:", res.getHeader("Set-Cookie"));
 
 return res.status(200).json(
     new Apiresponse(200, { token, captain }, "login successful")
@@ -65,7 +65,9 @@ return res.status(200).json(
 
 
 const captainProfile = asyncHandler(async (req, res, next) => {
-    console.log("hello ishwar ")
+     return res.status(200).json(
+       new Apiresponse(200, { captain: req.captain}, "captain profile fetched successfully")
+  );
 
 })
 
