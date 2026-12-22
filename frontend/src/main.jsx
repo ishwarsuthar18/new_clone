@@ -8,6 +8,6 @@ createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
     <App />
-    </BrowserRouter>//routing perform ho jayegi 
+    </BrowserRouter>
   </StrictMode>,
 )

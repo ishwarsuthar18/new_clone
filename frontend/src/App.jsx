@@ -1,11 +1,20 @@
 import React, { Component } from 'react';
 import {Route,Routes} from 'react-router-dom'
+import Home from './pages/Home';
+import UserLogin from './pages/UserLogin';
+import UserSignup from './pages/UserSignup';
+import CaptainLogin from './pages/CaptainLogin';
+import CaptainRegister from './pages/CaptainRegister';
 const  App=()=>{
   return(
     <div >
-      <Route>
-        <Route path='/' element={}/>
-      </Route>
+      <Routes>
+        <Route path='/' element={<Home/>}/>
+        <Route path='/login' element={<UserLogin/>}/>
+        <Route path='/signup' element={<UserSignup/>}/>
+        <Route path='/captainlogin' element={<CaptainLogin/>}/>
+        <Route path='/captainsignup' element={<CaptainRegister/>}/>
+      </Routes>
     </div>
   )
 }

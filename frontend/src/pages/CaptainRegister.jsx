@@ -2,7 +2,7 @@ import React from 'react';
 const CaptainRegister= ()=>{
     return (
         <div>
-            Home
+            CaptainRegister
         </div>
     )
 }
