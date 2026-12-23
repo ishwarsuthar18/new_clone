@@ -36,10 +36,10 @@ const CaptainLogin = () => {
                     <button className="mt-6 w-full rounded-xl bg-black px-4 py-3.5 font-semibold text-white transition-colors hover:bg-zinc-800"
                         type="submit">Login</button>
                 </form>
-                <Link className="mt-6 inline-block text-sm font-semibold text-orange-800 underline-offset-4 hover:underline" to="/signup">Create a new account</Link>
+                <Link className="mt-6 inline-block text-sm font-semibold text-orange-800 underline-offset-4 hover:underline" to='/captainsignup'>Create a new account</Link>
             </div>
             <div className="w-full max-w-md">
-                <Link to="/captainlogin" className="block rounded-xl border border-zinc-300  bg-white  hover:bg-blue-400 py-3 text-center font-semibold transition-colors hover:bg-zinc-50">Sign in as user</Link>
+                <Link to="/login" className="block rounded-xl border border-zinc-300  bg-white  hover:bg-blue-400 py-3 text-center font-semibold transition-colors ">Sign in as user</Link>
             </div>
         </div>
     );
