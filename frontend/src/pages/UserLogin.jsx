@@ -1,8 +1,43 @@
-import React from 'react';
-const UserLogin= ()=>{
+import React,{useState} from 'react';
+import { Link } from 'react-router-dom';
+
+const UserLogin = () => {
+    const [email,setEmail]=useState('');
+    const [password,setPassword]=useState('');
+    const [Userdata,setUserdata]=useState({});
+    const submitHandler=(e)=>{
+        e.preventDefault();
+        // console.log(email,password);
+        setUserdata({email:email,password:password});
+        console.log(Userdata);
+        setEmail('');
+        setPassword('');
+    }
+
     return (
-        <div>
-            UserLogin
+        <div className='flex min-h-screen min-h-dvh flex-col items-center justify-center gap-5 bg-zinc-50 px-4 py-8 sm:px-8'>
+            <div className='w-full max-w-sm text-center'>
+                    <img className="mx-auto mb-6 h-auto w-24 sm:w-28" src="https://upload.wikimedia.org/wikipedia/commons/5/58/Uber_logo_2018.svg" alt="Uber" />
+                <h1 className='text-2xl sm:text-3xl font-bold tracking-tight mb-6'>Welcome to the App</h1>
+                <form onSubmit={(e)=>submitHandler(e)} className='w-full rounded-2xl bg-white p-5 sm:p-8 shadow-md text-left'>
+                    <h2 className='text-base font-semibold mb-2'>what's your email?</h2>
+                    <input
+                        value={email} onChange={(e)=>setEmail(e.target.value)}
+                        className='bg-zinc-100 rounded-lg px-4 py-3 border border-zinc-200 w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-600'
+                        required type='email' placeholder='email@example.com' />
+                    <h3 className='text-base font-semibold mt-5 mb-2'>enter password</h3>
+                    <input
+                        value={password} onChange={(e)=>setPassword(e.target.value)}
+                        className='bg-zinc-100 rounded-lg px-4 py-3 border border-zinc-200 w-full text-base focus:outline-none focus:ring-2 focus:ring-blue-600'
+                        required type='password' placeholder='password' />
+                    <button className='mt-6 w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-4 rounded-lg transition-colors'
+                        type='submit'>Login</button>
+                </form>
+                <Link className='inline-block mt-5 text-blue-700 font-medium hover:underline' to="/signup">create new account</Link>
+            </div>
+            <div className='w-full max-w-sm'>
+                <Link className='block text-center rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-semibold py-3 transition-colors'>sign in as captain</Link>
+            </div>
         </div>
     )
 }
