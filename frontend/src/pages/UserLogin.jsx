@@ -15,7 +15,7 @@ const UserLogin = () => {
     }
 
     return (
-        <div className='flex min-h-screen min-h-dvh flex-col items-center justify-center gap-5 bg-zinc-50 px-4 py-8 sm:px-8'>
+        <div className='flex min-h-screen  flex-col items-center justify-center gap-5 bg-zinc-50 px-4 py-8 sm:px-8'>
             <div className='w-full max-w-sm text-center'>
                     <img className="mx-auto mb-6 h-auto w-24 sm:w-28" src="https://upload.wikimedia.org/wikipedia/commons/5/58/Uber_logo_2018.svg" alt="Uber" />
                 <h1 className='text-2xl sm:text-3xl font-bold tracking-tight mb-6'>Welcome to the App</h1>
@@ -36,7 +36,7 @@ const UserLogin = () => {
                 <Link className='inline-block mt-5 text-blue-700 font-medium hover:underline' to="/signup">create new account</Link>
             </div>
             <div className='w-full max-w-sm'>
-                <Link className='block text-center rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-semibold py-3 transition-colors'>sign in as captain</Link>
+                <Link to='/captainlogin' className='block text-center rounded-lg bg-orange-500 hover:bg-orange-510 text-white font-semibold py-3 transition-colors'>sign in as captain</Link>
             </div>
         </div>
     )
