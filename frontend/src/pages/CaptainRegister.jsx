@@ -1,90 +1,70 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import uberLogo from '../assets/image.png';
 
-const field = 'mt-2 w-full rounded-xl border border-zinc-300 bg-zinc-50 px-4 py-3 text-base font-normal placeholder:text-zinc-500 focus:border-orange-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-orange-100';
+const UserSignup = () => {
+    const [email, setEmail] = useState('');
+    const [password, setPassword] = useState('');
+    const [firstname, setFirstname] = useState('');
+    const [lastname, setLastname] = useState('');
+    const [userdata, setUserdata] = useState({});
 
-// Pass an async onRegister that handles success and throws on failure.
-export default function CaptainRegister({ onRegister }) {
-    const [pending, setPending] = useState(false);
-    const [error, setError] = useState('');
-
-    async function submitHandler(event) {
-        event.preventDefault();
-        if (pending) return;
-
-        const form = event.currentTarget;
-        const data = new FormData(form);
-        const firstName = data.get('firstName').trim();
-        const lastName = data.get('lastName').trim();
-
-        if (!firstName || !lastName) {
-            setError('Enter both your first and last name.');
-            return;
-        }
-        if (!onRegister) {
-            setError('Registration is not connected yet.');
-            return;
-        }
-
-        setError('');
-        setPending(true);
-        try {
-            await onRegister({
-                firstName,
-                lastName,
-                email: data.get('email').trim(),
-                password: data.get('password'),
-            });
-            form.reset();
-        } catch {
-            setError('Could not create your account. Please try again.');
-        } finally {
-            setPending(false);
-        }
+    const submitHandler = (e) => {
+        e.preventDefault();
+        setUserdata({
+            email: email,
+            password: password,
+            username: {
+                firstname: firstname,
+                lastname: lastname
+            }
+        });
+        console.log(userdata);
+        setEmail('');
+        setPassword('');
+        setFirstname('');
+        setLastname('');
     }
 
     return (
-        <main className="flex min-h-screen min-h-dvh items-center justify-center bg-zinc-100 px-4 py-8 text-zinc-950">
-            <div className="w-full max-w-lg rounded-3xl bg-white px-6 py-8 shadow-lg ring-1 ring-black/5 sm:p-10">
-                <div className="mb-7 flex items-center justify-center gap-3">
-                    <img className="h-auto w-24 sm:w-28" src={uberLogo} alt="Uber" />
-                    <span className="rounded-lg bg-orange-100 px-3 py-1.5 text-sm font-bold tracking-wide text-orange-900">Captain</span>
+        <main className='flex min-h-screen min-h-dvh items-center justify-center bg-zinc-100 px-4 py-8 text-zinc-950 sm:px-8'>
+            <div className='w-full max-w-lg rounded-3xl bg-white px-6 py-8 shadow-lg ring-1 ring-black/5 sm:p-10'>
+                <div className='mb-7 flex justify-center'>
+                    <img
+                        className='h-auto w-24 sm:w-28'
+                        src='https://upload.wikimedia.org/wikipedia/commons/5/58/Uber_logo_2018.svg'
+                        alt='Uber'
+                    />
                 </div>
-                <h1 className="mb-7 text-center text-2xl font-bold tracking-tight sm:text-3xl">Create your account</h1>
-
-                <form onSubmit={submitHandler}>
-                    <fieldset disabled={pending} className="min-w-0 space-y-5 text-sm font-semibold">
-                        <div className="grid gap-5 sm:grid-cols-2 sm:gap-4">
-                            <label>First name
-                                <input className={field} name="firstName" type="text"
-                                    autoComplete="given-name" placeholder="First name" required />
-                            </label>
-                            <label>Last name
-                                <input className={field} name="lastName" type="text"
-                                    autoComplete="family-name" placeholder="Last name" required />
-                            </label>
+                <form onSubmit={submitHandler} className='space-y-5'>
+                    <h1 className='text-center text-2xl font-bold tracking-tight sm:text-3xl'>Create your account</h1>
+                    <div>
+                        <h2 className='mb-2 text-base font-semibold'>What is your name?</h2>
+                        <div className='grid gap-4 sm:grid-cols-2'>
+                            <input className='w-full rounded-xl border border-zinc-300 bg-zinc-50 px-4 py-3 text-base placeholder:text-zinc-500 focus:border-blue-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-100' required type='text' placeholder='First name' value={firstname} onChange={(e) => setFirstname(e.target.value)} />
+                            <input className='w-full rounded-xl border border-zinc-300 bg-zinc-50 px-4 py-3 text-base placeholder:text-zinc-500 focus:border-blue-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-100' required type='text' placeholder='Last name' value={lastname} onChange={(e) => setLastname(e.target.value)} />
                         </div>
-                        <label className="block">Email address
-                            <input className={field} name="email" type="email"
-                                autoComplete="email" placeholder="you@example.com" required />
-                        </label>
-                        <label className="block">Password
-                            <input className={field} name="password" type="password"
-                                autoComplete="new-password" placeholder="Create a password" required />
-                        </label>
-                        {error && <p role="alert" className="font-medium text-red-700">{error}</p>}
-                        <button type="submit" className="w-full rounded-xl bg-black px-4 py-3.5 text-base text-white transition-colors hover:bg-zinc-800 disabled:cursor-wait disabled:opacity-60">
-                            {pending ? 'Creating account…' : 'Register as captain'}
-                        </button>
-                    </fieldset>
+                    </div>
+                    <div>
+                        <label className='mb-2 block text-base font-semibold' htmlFor='signup-email'>What's your email?</label>
+                        <input id='signup-email' className='w-full rounded-xl border border-zinc-300 bg-zinc-50 px-4 py-3 text-base placeholder:text-zinc-500 focus:border-blue-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-100' required type='email' placeholder='you@example.com' value={email} onChange={(e) => setEmail(e.target.value)} />
+                    </div>
+                    <div>
+                        <label className='mb-2 block text-base font-semibold' htmlFor='signup-password'>Create a password</label>
+                        <input id='signup-password' className='w-full rounded-xl border border-zinc-300 bg-zinc-50 px-4 py-3 text-base placeholder:text-zinc-500 focus:border-blue-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-100' required type='password' placeholder='Create a password' value={password} onChange={(e) => setPassword(e.target.value)} />
+                    </div>
+                    <button className='w-full rounded-xl bg-blue-600 px-4 py-3.5 text-base font-semibold text-white transition-colors hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2' type='submit'>
+                        Register
+                    </button>
                 </form>
-
-                <p className="mt-6 text-center text-sm text-zinc-600">
+                <p className='mt-6 text-center text-sm text-zinc-600'>
                     Already have an account?{' '}
-                    <Link to="/captainlogin" className="font-semibold text-orange-800 underline-offset-4 hover:underline">Sign in</Link>
+                    <Link className='font-semibold text-blue-700 underline-offset-4 hover:underline' to='/login'>Log in</Link>
+                </p>
+                <p className='mt-8 text-center text-xs leading-relaxed text-zinc-500'>
+                    By proceeding, you consent to receive calls and messages, including automated calls and messages, from Uber and its affiliate partners at the number provided.
                 </p>
             </div>
         </main>
-    );
+    )
 }
+export default UserSignup;
