@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import uberLogo from '../assets/image.png';
 
-const UserSignup = () => {
+const CaptainSignup = () => {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [firstname, setFirstname] = useState('');
@@ -18,7 +19,7 @@ const UserSignup = () => {
                 lastname: lastname
             }
         });
-        console.log(userdata);
+        // console.log(userdata);
         setEmail('');
         setPassword('');
         setFirstname('');
@@ -28,13 +29,10 @@ const UserSignup = () => {
     return (
         <main className='flex min-h-screen min-h-dvh items-center justify-center bg-zinc-100 px-4 py-8 text-zinc-950 sm:px-8'>
             <div className='w-full max-w-lg rounded-3xl bg-white px-6 py-8 shadow-lg ring-1 ring-black/5 sm:p-10'>
-                <div className='mb-7 flex justify-center'>
-                    <img
-                        className='h-auto w-24 sm:w-28'
-                        src='https://upload.wikimedia.org/wikipedia/commons/5/58/Uber_logo_2018.svg'
-                        alt='Uber'
-                    />
-                </div>
+                 <div className="mb-8 flex items-center justify-center gap-3">
+                                    <img className="h-auto w-24 sm:w-28" src={uberLogo} alt="Uber" />
+                                    <span className="rounded-lg bg-orange-100 px-3 py-1.5 text-sm font-bold tracking-wide text-orange-900">Captain</span>
+                                </div>
                 <form onSubmit={submitHandler} className='space-y-5'>
                     <h1 className='text-center text-2xl font-bold tracking-tight sm:text-3xl'>Create your account</h1>
                     <div>
@@ -58,7 +56,7 @@ const UserSignup = () => {
                 </form>
                 <p className='mt-6 text-center text-sm text-zinc-600'>
                     Already have an account?{' '}
-                    <Link className='font-semibold text-blue-700 underline-offset-4 hover:underline' to='/login'>Log in</Link>
+                    <Link className='font-semibold text-blue-700 underline-offset-4 hover:underline' to='/captainlogin'>Log in</Link>
                 </p>
                 <p className='mt-8 text-center text-xs leading-relaxed text-zinc-500'>
                     By proceeding, you consent to receive calls and messages, including automated calls and messages, from Uber and its affiliate partners at the number provided.
@@ -67,4 +65,4 @@ const UserSignup = () => {
         </main>
     )
 }
-export default UserSignup;
+export default CaptainSignup;
