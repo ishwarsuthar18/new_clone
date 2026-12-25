@@ -14,7 +14,7 @@ const CaptainSignup = () => {
         setUserdata({
             email: email,
             password: password,
-            username: {
+            fullname: {
                 firstname: firstname,
                 lastname: lastname
             }

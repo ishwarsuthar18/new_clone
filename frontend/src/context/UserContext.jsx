@@ -1,20 +1,21 @@
 import React ,{createContext} from 'react';
+import { useState } from 'react';
 // import { createContext, useState } from 'react'; 
 export const userDataContext= createContext();
 const UserContext = ({children})=>{
- const[user,setUser]=useState({
+     const[user,setUser]=useState({
     email:'',
     fullName:{
         firstname:'',
         lastname:''
     }
  });
-
+ 
 
     
  return(
     <div>
-        <userDataContext.Provider value={user}>
+        <userDataContext.Provider value={[user,setUser]}>
             {children}
         </userDataContext.Provider>
     </div>
