@@ -37,7 +37,7 @@ const UserSignup = () => {
     }
 
     return (
-        <main className='flex min-h-screen min-h-dvh items-center justify-center bg-zinc-100 px-4 py-8 text-zinc-950 sm:px-8'>
+        <main className='flex min-h-screen  items-center justify-center bg-zinc-100 px-4 py-8 text-zinc-950 sm:px-8'>
             <div className='w-full max-w-lg rounded-3xl bg-white px-6 py-8 shadow-lg ring-1 ring-black/5 sm:p-10'>
                 <div className='mb-7 flex justify-center'>
                     <img

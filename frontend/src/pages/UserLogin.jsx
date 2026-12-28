@@ -1,15 +1,36 @@
 import React,{useState} from 'react';
 import { Link } from 'react-router-dom';
+import {userDataContext} from '../context/UserContext';
+import { useNavigate } from 'react-router-dom';
+import {useContext} from 'react';
+import axios from 'axios';
+
 
 const UserLogin = () => {
     const [email,setEmail]=useState('');
     const [password,setPassword]=useState('');
     const [Userdata,setUserdata]=useState({});
-    const submitHandler=(e)=>{
+
+ const {user,setUser}=React.useContext(userDataContext);
+ const navigate=useNavigate();
+
+
+
+
+
+    const submitHandler=async(e)=>{
         e.preventDefault();
         // console.log(email,password);
-        setUserdata({email:email,password:password});
-        console.log(Userdata);
+        const userData={
+            email:email,
+            password:password
+        };
+        const response=await axios.post(`${import.meta.env.VITE_BASE_URL}/users/login`,userData);
+        if(response.status===200){
+            setUser(response.data.user);
+            navigate('/home');
+        }
+        
         setEmail('');
         setPassword('');
     }
