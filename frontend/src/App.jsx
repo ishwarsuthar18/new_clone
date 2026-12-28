@@ -8,6 +8,7 @@ import CaptainLogin from './pages/CaptainLogin';
 import CaptainRegister from './pages/CaptainRegister';
 import {userDataContext} from './context/UserContext';
 import Home from './pages/Home';
+import UserProtectedWrapper from './pages/UserProtectedWrapper';
 const  App=()=>{
   
 
@@ -19,7 +20,9 @@ const  App=()=>{
         <Route path='/signup' element={<UserSignup/>}/>
         <Route path='/captainlogin' element={<CaptainLogin/>}/>
         <Route path='/captainsignup' element={<CaptainRegister/>}/>
-        <Route path='/home' element={<Home/>}/>
+        <Route path='/home' element={<UserProtectedWrapper>
+                                     <Home/>
+                                     </UserProtectedWrapper>}/>
       </Routes>
     </div>
   )
