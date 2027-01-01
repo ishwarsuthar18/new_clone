@@ -1,15 +1,19 @@
 import React ,{useContext} from 'react';
 
 import { userDataContext } from '../context/UserContext';
+import { useEffect } from 'react';
 
 import { useNavigate } from 'react-router-dom';
 const UserProtectedWrapper = ({ children }) => {
 
     const token=localStorage.getItem('token');
     const navigate = useNavigate();
-    if (!token) {
-        return <Navigate to="/login" />;
-    }
+    useEffect(() => {
+        if (!token) {
+            navigate('/login');
+        }
+    }, [token, navigate]);
+
     return (
         <>
         {children}

@@ -5,7 +5,7 @@ import Start from './pages/Start';
 import UserLogin from './pages/UserLogin';
 import UserSignup from './pages/UserSignup';
 import CaptainLogin from './pages/CaptainLogin';
-import CaptainRegister from './pages/CaptainRegister';
+import CaptainRegister from './pages/CaptainSignup';
 import {userDataContext} from './context/UserContext';
 import Home from './pages/Home';
 import UserProtectedWrapper from './pages/UserProtectedWrapper';
